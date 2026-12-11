@@ -1,0 +1,20 @@
+# Mailpit for the email tests of the provider catalog.
+# The ports are not the ports of the engine development services, so both
+# can run at the same time.
+name: cronchk-providers
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    environment:
+      # The tests log in with any user name and password, with no TLS.
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "127.0.0.1:1026:1025"
+      - "127.0.0.1:8026:8025"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8025/livez"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

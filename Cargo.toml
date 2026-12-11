@@ -1,0 +1,39 @@
+[package]
+name = "cronchk-providers"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license = "MIT"
+description = "The notification providers of cronchk."
+homepage = "https://cronchk.com"
+publish = false
+# Gives the flags of the optional providers (build.rs) to the engine.
+links = "cronchk_providers"
+
+# This repository has its own workspace. The engine uses it through a path
+# dependency.
+[workspace]
+
+[dependencies]
+async-trait = "0.1"
+httpdate = "1"
+lettre = { version = "0.11", default-features = false, features = ["builder", "hostname", "smtp-transport", "tokio1", "tokio1-rustls", "ring", "rustls-platform-verifier"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging", "tls12"] }
+rustls-platform-verifier = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+toml = "0.9"
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
